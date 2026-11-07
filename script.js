@@ -324,3 +324,307 @@ document.addEventListener('DOMContentLoaded', function() {
 
   renderCalendar();
 })();
+
+// ═══════════════════════════════════════════════════════════
+// LISTA MODÓW (262) — rozwijana, z wyszukiwarką
+// ═══════════════════════════════════════════════════════════
+(function() {
+  const MOD_LIST_RAW = `accessories-fabric-1.1.0-beta.53+1.21.1
+accessories_compat_layer-fabric-0.1.12+1.21.1
+advancementdisable-fabric-1.0.1+1.21
+AdvancementPlaques-1.21.1-fabric-1.6.8
+ambiance-fabric-1.21-1.1.0
+animatica-0.6.1+1.21
+appleskin-fabric-mc1.21-3.0.6
+architectury-13.0.8-fabric
+ArmorStatues-v21.1.0-1.21.1-Fabric
+armor_hud-fabric-3.5.0+1.21.1
+artifacts-fabric-13.2.4
+async-fabric-0.2.0+alpha-1.21.1
+athena-fabric-1.21.1-4.0.6
+attributefix-fabric-1.21.1-21.1.3
+automobility-0.5.0.h+1.21.1-fabric
+Axiom-6.1.3-for-MC1.21.1
+BadOptimizations-2.4.1-1.21.1
+balm-fabric-1.21.1-21.0.63
+beautify-2.0.0+1.21.1
+better-pokedex-scanner-1.0.0
+BetterAdvancements-Fabric-1.21.1-0.4.3.21
+betterbeds-fabric-1.4.0
+BetterF1-Fabric-1.1+1.21.7
+BetterF3-11.0.3-Fabric-1.21.1
+BetterGrassify-1.8.7+fabric.1.21.1
+bettermounthud-1.2.4
+BetterPingDisplay-Fabric-1.21.1-1.1.1
+betterstats-3.13.9+fabric-1.21
+BetterThirdPerson-Fabric-1.21-1.9.0
+bia-1.0.1-1.21-fabric
+biomereplacer-2.1-hippo-fabric
+birdsboids-1.3.1
+boatiview-fabric-0.0.6-1.21.1
+bobby-5.2.4.1+mc1.21
+Boids-2.0.4+1.21
+BOMD-1.10.2-1.21.1
+bookshelf-fabric-1.21.1-21.1.81
+bookshelfinspector-fabric-2.4+1.21.1
+brb-1.10.0-rc5+1.21
+c2me-fabric-mc1.21.1-0.4.0-alpha.0.23
+capes-1.5.4+1.21-fabric
+capturexp-fabric-1.7.3-1.3.0
+cardinal-components-api-6.1.3
+Carved Wood-fabric-1.21.1-1.9.7-B
+casino-rocket-additions-1.0.2
+casinorocket-1.0.0
+catchindicator-fabric-1.7.0
+catchrate-display-fabric-2.8.22
+cicada-lib-0.14.3+1.21-1.21.1
+citresewn-1.2.2+1.21
+cloth-config-15.0.140-fabric
+Clumps-fabric-1.21.1-19.0.0.1
+cobblecuisine-2.0.1-1.7.rc1
+CobbleDollars-fabric-2.0.0+Beta-5.1+1.21.1
+CobbleFurnies-fabric-1.2
+cobblemon-additions-4.1.6
+cobblemon-battle-extras-fabric-1.13.45
+cobblemon-battle-positions-1.1.3
+Cobblemon-fabric-1.7.3+1.21.1
+cobblemonraiddens-fabric-0.11.3+1.21.1
+CobblemonSizeVariationFabric-1.4.0+1.7.0
+cobblemon_quests-[1.21.1]-fabric-1.2.0
+cobblenav-fabric-2.3.3
+CobbleverseBadges-1.3
+Cobbreeding-fabric-2.2.2
+comforts-fabric-9.0.5+1.21.1
+configurable-3.5.2+1.21.1-fabric
+configuration-fabric-1.21.1-3.1.1
+continuity-3.0.0+1.21
+Controlling-fabric-1.21.1-19.0.5
+convenientdecor-0.4.4
+coolrain-1.4.0-1.21.1
+coroutil-fabric-1.21.1-1.3.8
+CrashAssistant-fabric-1.20.2-1.21.4-1.11.12
+CreativeCore_FABRIC_v2.13.48_mc1.21.1
+ctrlq-fabric-mc1.19.3+-1.9
+customsplashscreen-2.2.0
+cwb-fabric-3.0.0+mc1.21
+Debugify-1.21.1+1.0
+deco_storage-2.0311-beta-1.21.1-fabric
+defaultoptions-fabric-1.21.1-21.1.7
+DetailArmorBar-2.6.3+1.21.1-fabric
+durabilitytooltip-1.2.0-fabric-mc1.21
+dynamic-fps-3.11.4+minecraft-1.21.0-fabric
+dynamiccrosshair-9.11+1.21.1-fabric
+dynamiccrosshaircompat-4.4+1.21.1-fabric
+dynamicsurroundings-fabric-1.21.1-0.4.6
+emotecraft-for-MC1.21.1-2.4.12-fabric
+enchdesc-fabric-1.21.1-21.1.11
+enhancedblockentities-0.10.2+1.21
+entityculling-fabric-1.10.5-mc1.21.1
+entity_model_features-3.2.4-1.21-fabric
+entity_texture_features_1.21-fabric-7.1
+envelope-fabric-1.21.1-0.8.1
+EuphoriaPatcher-1.9.3-r5.8.1-fabric
+exposure-fabric-1.21.1-1.9.19
+fabric-api-0.116.14+1.21.1
+fabric-language-kotlin-1.13.13+kotlin.2.4.10
+fabrishot-1.14.1
+FallingTree-1.21.1-1.21.1.11
+fancymenu_fabric_3.9.8_MC_1.21.1
+fastquit-3.0.0+1.20.6
+ferritecore-7.0.3-fabric
+fightorflight-fabric-0.10.9
+ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric
+forgivingvoid-fabric-1.21.1-21.1.7
+formidulus-0.1.2-beta
+ftb-library-fabric-2101.1.33
+ftb-quests-fabric-2101.1.27
+ftb-teams-fabric-2101.1.10
+fusion-1.2.12-fabric-mc1.21
+fzzy_config-0.7.7+1.21
+geckolib-fabric-1.21.1-4.9.2
+gipples_galore-1.21.1-1.1.2
+globalpacks-fabric-1.21.1-21.0.6
+gravestones-1.4.2+1.21+A
+handcrafted-fabric-1.21.1-4.0.3
+highlight-fabric-1.21-3.0.0
+huge-structure-blocks-fabric-1.1.6
+Iceberg-1.21.1-fabric-1.3.2
+ImmediatelyFast-Fabric-1.6.11+1.21.1
+immersive_melodies-fabric-0.8.0+1.21.1
+infinite-music-0.4.6
+instantgroup-fabric-1.21.1-1.7.0
+interactic-0.2.3+1.21
+iris-fabric-1.8.14-beta.1+mc1.21.1
+just-hammers-fabric-21.1.4
+konkrete_fabric_1.9.9_MC_1.21
+krypton-0.2.8
+lambdynamiclights-4.8.11+1.21.1
+language-reload-1.7.6+1.21.1
+LegendaryMonuments-Cobbleverse
+LegendaryTooltips-1.21.1-fabric-1.5.5
+lenientdeath-1.2.5+1.21.1
+letsdo-bakery-fabric-2.1.11
+letsdo-brewery-fabric-2.1.13
+letsdo-candlelight-fabric-2.1.15
+letsdo-farm_and_charm-fabric-1.1.29
+letsdo-vinery-fabric-1.5.6
+libjf-3.17.5
+litematica-fabric-1.21-0.19.61
+lithium-fabric-0.15.4+mc1.21.1
+lootr-fabric-1.21.1-1.11.38.127
+lootrmon-fabric-1.21.1-0.0.0.3
+Luckys-Cozyhome-Refurnished-1.1.20
+LumyMon-0.6.6
+LumyREI-1.1.3
+malilib-fabric-1.21-0.21.10
+mega_showdown-fabric-1.8.4+1.7.3+1.21.1
+melody_fabric_1.0.10_MC_1.21
+midnightlib-1.7.5-fabric+1.21.1
+minecells-2.0.3
+minihud-fabric-1.21-0.32.60
+mixintrace-1.1.1+1.17
+moar-concrete-1.3.1
+MobsBeGone-0.0.7
+modefite_item_definitions-1.0.1+1.21.1
+modelfix-1.21-1.6-fabric
+modernfix-fabric-5.25.1+mc1.21.1
+modmenu-11.0.4
+moonlight-1.21.1-3.7.2-fabric
+morechathistory-1.3.1
+MoreCobblemonTweaks-fabric-1.3.3
+moreculling-fabric-1.21.1-1.0.8
+more_armor_trims-1.5.4-1.21.1
+MouseTweaks-fabric-mc1.21-2.26
+musicnotification-fabric-3.0.0+mc1.21.1
+mythicupgrades-fabric-1.21.1-5.1.1
+neruina-3.3.3+1.21.1-fabric
+nethermap-4.0.0-1.21.1
+netherportalfix-fabric-1.21.1-21.1.3
+NoChatReports-FABRIC-1.21.1-v2.9.1
+NoChatRestrictions-Fabric-MC1.21.11-v1.0.0
+notenoughanimations-fabric-1.12.4-mc1.21.1
+notenoughcrashes-fabric-4.4.9+1.21.1
+nuit-fabric-1.0.0-beta.5+mc1.21.1
+nuit-interop-fabric-1.0.0-beta.5+mc1.21.1
+Only Bottle Caps-1.3.0
+optigui-2.3.0-beta.9+1.21
+owo-lib-0.12.15.4+1.21
+packetfixer-3.3.1-1.20.5-1.21.X-merged
+paginatedadvancements-2.5.1
+particlerain-4.0.0-beta.10+1.21.1-fabric
+particle_core-0.3.3+1.21
+particular-1.21.1-Fabric-1.5.5
+pastureLoot-1.0.5+1.21.1
+Patchouli-1.21.1-93-FABRIC
+Ping-Wheel-1.12.2-fabric-1.21.1
+placeholder-api-2.4.2+1.21
+Platform-fabric-1.21.1-1.3.3
+player-animation-lib-fabric-2.0.4+1.21.1
+playerxp-fabric-1.0.9+1.21.1
+pneumonocore-1.3.1+1.21+A
+pokeblocks-1.4.0-1.21.1
+polymorph-fabric-1.1.0+1.21.1
+polytone-1.21-5.1.3-fabric
+prickle-fabric-1.21.1-21.1.11
+Prism-1.21.1-fabric-1.0.11
+puzzle-fabric-2.3.0+1.21.1
+PuzzlesLib-v21.1.46-1.21.1-Fabric
+ranged_weapon_api-fabric-3.0.0+1.21.1
+rctapi-fabric-1.21.1-0.15.2-beta
+rctmod-fabric-1.21.1-0.18.1-beta
+rechiseled-1.2.4-fabric-mc1.21
+reeses-sodium-options-fabric-2.2.3+mc1.21.1
+relics-fabric-1.4.0+1.21.1
+repurposed_structures-7.5.21+1.21.1-fabric
+resourcefullib-fabric-1.21-3.0.12
+ResourcePackOverrides-v21.1.0-1.21.1-Fabric
+respackopts-4.14.0+1.21.1.4
+RoughlyEnoughItems-16.0.799-fabric
+rrls-5.0.11+mc1.21.1-fabric
+SafePastures-1.1.1+1.21.1
+ScalableLux-0.1.0.1+fabric.d0d58ab-all
+Searchables-fabric-1.21.1-1.0.2
+servercore-fabric-1.5.19+1.21.1
+show-me-your-skin-1.11.3+1.21
+skinlayers3d-fabric-1.11.3-mc1.21.1
+sodium-extra-fabric-0.9.4+mc1.21.1
+sodium-fabric-0.8.13+mc1.21.1
+sophisticatedbackpacks-1.21.1-3.23.4.3.106
+sophisticatedcore-1.21.1-1.2.9.21.168
+SophisticatedSorter-fabric-1.21.1-1.1.1
+sophisticatedstorage-1.21.1-1.3.7.9.139
+soulslike-weaponry-1.4.8-1.21.1-fabric
+sound-physics-remastered-fabric-1.21.1-1.5.1
+soundcontroller-1.2.3-mc1.20.5
+soundsbegone-fabric-1.5.2+mc1.21
+spawnnotification-fabric-1.7.3-2.3.0
+spell_engine-fabric-1.10.9+1.21.1
+spell_power-fabric-1.6.0+1.21.1
+StackDeobfuscatorFabric-1.4.3+08e71cc
+StorageDrawers-fabric-1.21.1-13.11.4
+SubtleEffects-fabric-1.21.1-1.15.1
+supermartijn642configlib-1.1.8-fabric-mc1.21
+supermartijn642corelib-1.1.21-fabric-mc1.21
+tcdcommons-3.12.7+fabric-1.21
+TerraBlender-fabric-1.21.1-4.1.0.8
+tia-fabric-1.21-1.2.1
+timcore-fabric-1.7.3-1.32.0
+tmcraft-1.4.18+1.7.3
+toms_storage_fabric-1.21-2.3.0
+tooltipfix-1.1.1-1.20
+trinkets-3.10.0
+true-ending-v1.1.2d
+tweakeroo-fabric-1.21-0.21.61
+VanillaBackport-fabric-1.21.1-1.1.7.10
+villagerconfig-fabric-4.5.4+1.21.1
+VisualWorkbench-v21.1.0-1.21.1-Fabric
+voicechat-fabric-1.21.1-2.6.22
+watut-fabric-1.21.0-1.2.7
+waystones-fabric-1.21.1-21.1.37
+windy-1.1.1+1.21-fabric
+withering-heights-v1.1b
+xaerominimap-fabric-1.21.1-26.4.2
+xaeroworldmap-fabric-1.21.1-1.44.2
+xlpackets-1.0.5-1.21
+yet_another_config_lib_v3-3.8.2+1.21.1-fabric
+yosbr-0.1.2
+zamega-fabric-1.7.3
+zfastnoise-1.0.13+1.21
+zoomify-2.15.2+1.21.1`;
+
+  const toggle = document.getElementById('modListToggle');
+  const content = document.getElementById('modListContent');
+  const grid = document.getElementById('modGrid');
+  const search = document.getElementById('modSearch');
+  const count = document.getElementById('modCount');
+
+  if (!toggle || !grid) return;
+
+  const mods = MOD_LIST_RAW.trim().split('\n').map(s => s.trim()).filter(Boolean);
+
+  function render(filter) {
+    const f = (filter || '').toLowerCase();
+    const filtered = f ? mods.filter(m => m.toLowerCase().includes(f)) : mods;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div class="no-results-msg">Nie znaleziono modów pasujących do wyszukiwania.</div>';
+    } else {
+      grid.innerHTML = filtered.map(m => `<div class="mod-item" title="${m}">${m}</div>`).join('');
+    }
+    count.textContent = `${filtered.length} ${filtered.length === 1 ? 'mod' : 'modów'}`;
+  }
+
+  toggle.addEventListener('click', function() {
+    toggle.classList.toggle('active');
+    content.classList.toggle('open');
+    if (content.classList.contains('open') && grid.children.length === 0) {
+      render('');
+    }
+  });
+
+  search.addEventListener('input', function(e) {
+    render(e.target.value);
+  });
+
+  count.textContent = `${mods.length} modów`;
+})();
