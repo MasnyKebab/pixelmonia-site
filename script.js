@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // ═══════════════════════════════════════════════════════════
   const events = [
     { date: '2026-12-06', title: 'Ogłoszenie startu edycji', description: 'Oficjalne ogłoszenie daty startu nowej edycji Pixelmonii! Szczegóły pojawią się na Discordzie — śledź kanał #｜𝓞𝓖𝓛𝓞𝓢𝓩𝓔𝓝𝓘𝓐▸📢｜, żeby nie przegapić.' },
-    { date: '2026-12-23', title: '🚀 Start Sezonu 6', description: 'Oficjalny start nowej edycji Pixelmonii! Serwer rusza o wyznaczonej dacie — szczegóły na Discordzie.' },
+    { date: '2026-12-28', title: '🚀 Start Sezonu 6', description: 'Oficjalny start nowej edycji Pixelmonii! Serwer rusza o wyznaczonej dacie — szczegóły na Discordzie.' },
   ];
   // ═══════════════════════════════════════════════════════════
   // 👆 KONIEC WPISYWANIA EVENTÓW 👆
