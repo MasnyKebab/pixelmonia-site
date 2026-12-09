@@ -9,7 +9,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: radial-gradient(ellipse at top, #142e20 0%, #0a1610 60%, #020604 100%);
+    background: radial-gradient(ellipse at top, #162544 0%, #0b1325 60%, #040814 100%);
     color: #fff;
     min-height: 100vh;
   }
@@ -19,8 +19,8 @@
   nav {
     position: sticky; top: 0; z-index: 100;
     backdrop-filter: blur(20px);
-    background: rgba(10,22,16,0.7);
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: rgba(11, 19, 37, 0.85);
+    border-bottom: 1px solid rgba(239, 68, 68, 0.3);
     padding: 16px 0;
   }
   .nav-inner {
@@ -28,13 +28,15 @@
     display: flex; justify-content: space-between; align-items: center;
   }
   .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: #fff; }
-  .logo img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(251,191,36,0.4)); }
+  .logo img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.6)); }
+  .logo::after { content: '🎅'; font-size: 1.3rem; margin-left: -8px; margin-top: -15px; transform: rotate(15deg); position: relative; z-index: 10; }
   .nav-links { display: flex; gap: 24px; align-items: center; font-size: 0.95rem; }
   .nav-links a { color: rgba(255,255,255,0.65); transition: color 0.2s; }
-  .nav-links a:hover { color: #4ade80; }
+  .nav-links a:hover { color: #ef4444; }
   .nav-cta {
-    background: #4ade80; color: #000 !important;
+    background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff !important;
     padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+    border: 1px solid #fbbf24;
   }
 
   /* HERO NAGŁÓWEK */
@@ -46,9 +48,9 @@
   .page-header .kicker {
     display: inline-block;
     padding: 6px 16px;
-    background: rgba(74,222,128,0.12);
-    border: 1px solid rgba(74,222,128,0.35);
-    color: #4ade80;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #ef4444;
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 700;
@@ -61,7 +63,7 @@
     font-weight: 900;
     letter-spacing: -0.03em;
     margin-bottom: 16px;
-    background: linear-gradient(135deg, #fff 0%, #4ade80 50%, #fbbf24 100%);
+    background: linear-gradient(135deg, #fff 0%, #ef4444 50%, #fbbf24 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -83,8 +85,8 @@
   }
   .staff-card {
     position: relative;
-    background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: linear-gradient(180deg, rgba(22, 37, 68, 0.8) 0%, rgba(11, 19, 37, 0.9) 100%);
+    border: 1px solid rgba(255,255,255,0.15);
     border-radius: 24px;
     padding: 40px 32px 32px;
     text-align: center;
@@ -100,7 +102,7 @@
     opacity: 0.6;
   }
   .staff-card.owner { color: #fbbf24; }
-  .staff-card.helper { color: #60a5fa; }
+  .staff-card.helper { color: #ef4444; }
   .staff-card.owner:hover {
     transform: translateY(-8px);
     border-color: rgba(251,191,36,0.5);
@@ -108,8 +110,8 @@
   }
   .staff-card.helper:hover {
     transform: translateY(-8px);
-    border-color: rgba(96,165,250,0.5);
-    box-shadow: 0 25px 60px rgba(96,165,250,0.15);
+    border-color: rgba(239,68,68,0.5);
+    box-shadow: 0 25px 60px rgba(239,68,68,0.15);
   }
 
   /* RANGA NAD GŁOWĄ */
@@ -126,7 +128,7 @@
     margin-bottom: 24px;
   }
   .role-badge.owner { background: rgba(251,191,36,0.15); border: 1px solid rgba(251,191,36,0.4); color: #fbbf24; }
-  .role-badge.helper { background: rgba(96,165,250,0.15); border: 1px solid rgba(96,165,250,0.4); color: #60a5fa; }
+  .role-badge.helper { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); color: #ef4444; }
 
   /* GŁOWA */
   .staff-head {
@@ -142,7 +144,7 @@
     position: relative;
   }
   .staff-card.owner .staff-head { border: 3px solid #fbbf24; box-shadow: 0 0 30px rgba(251,191,36,0.35); }
-  .staff-card.helper .staff-head { border: 3px solid #60a5fa; box-shadow: 0 0 30px rgba(96,165,250,0.35); }
+  .staff-card.helper .staff-head { border: 3px solid #ef4444; box-shadow: 0 0 30px rgba(239,68,68,0.35); }
   .staff-head img {
     width: 100%;
     height: 100%;
@@ -167,8 +169,8 @@
 
   /* SEKCJA REKRUTACJI */
   .join-team {
-    background: linear-gradient(135deg, rgba(74,222,128,0.1), rgba(251,191,36,0.06));
-    border: 1px solid rgba(74,222,128,0.3);
+    background: linear-gradient(135deg, rgba(239,68,68,0.1), rgba(251,191,36,0.06));
+    border: 1px solid rgba(239,68,68,0.3);
     border-radius: 24px;
     padding: 48px 40px;
     text-align: center;
@@ -179,7 +181,7 @@
     font-size: 1.75rem;
     font-weight: 800;
     margin-bottom: 12px;
-    color: #4ade80;
+    color: #ef4444;
   }
   .join-team p {
     color: rgba(255,255,255,0.65);
@@ -190,17 +192,18 @@
   }
   .join-team a {
     display: inline-block;
-    background: #4ade80;
-    color: #000;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: #fff;
     padding: 14px 32px;
     border-radius: 12px;
     font-weight: 800;
     font-size: 1rem;
+    border: 1px solid #fbbf24;
     transition: transform 0.2s, box-shadow 0.2s;
   }
   .join-team a:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(74,222,128,0.4);
+    box-shadow: 0 10px 30px rgba(239,68,68,0.4);
   }
 
   footer {
@@ -282,7 +285,7 @@
 
 <footer>
   <div class="container">
-    © 2026 Pixelmonia · Pixelmonia.pl · Niepowiązane z Mojang, Nintendo ani The Pokémon Company.
+    © 2026 Pixelmonia · Pixelmonia.pl · 🎅 Wesołych Świąt! · Niepowiązane z Mojang, Nintendo ani The Pokémon Company.
   </div>
 </footer>
 

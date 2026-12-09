@@ -8,6 +8,7 @@ if (ipEl) ipEl.textContent = SERVER_IP;
 function copyIp() {
   navigator.clipboard.writeText(SERVER_IP).then(() => {
     const btn = document.getElementById('copyBtn');
+    if (!btn) return;
     const orig = btn.textContent;
     btn.textContent = '✓ Skopiowano!';
     btn.classList.add('copied');
@@ -32,8 +33,10 @@ fetch(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}`)
     }
   })
   .catch(() => {
-    document.getElementById('statusText').textContent = 'Status niedostępny';
-    document.getElementById('statusDot').classList.add('offline');
+    const text = document.getElementById('statusText');
+    const dot = document.getElementById('statusDot');
+    if(text) text.textContent = 'Status niedostępny';
+    if(dot) dot.classList.add('offline');
   });
 
 // ═══════════════════════════════════════════════════════════
@@ -57,17 +60,19 @@ fetch(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}`)
 })();
 
 // ═══════════════════════════════════════════════════════════
-// CZĄSTECZKI W HERO
+// ❄️ PADAJĄCY ŚNIEG W HERO ❄️
 // ═══════════════════════════════════════════════════════════
 (function() {
   const container = document.getElementById('particles');
   if (!container) return;
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 60; i++) { 
     const p = document.createElement('span');
     p.style.left = Math.random() * 100 + '%';
     p.style.animationDuration = (8 + Math.random() * 10) + 's';
     p.style.animationDelay = (Math.random() * 10) + 's';
-    p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+    p.style.width = p.style.height = (3 + Math.random() * 4) + 'px';
+    p.style.background = '#ffffff';
+    p.style.boxShadow = '0 0 10px rgba(255,255,255,0.8)';
     container.appendChild(p);
   }
 })();
@@ -163,17 +168,10 @@ document.addEventListener('DOMContentLoaded', function() {
     'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
   ];
 
-  // ═══════════════════════════════════════════════════════════
-  // 👇 TUTAJ WPISUJESZ EVENTY 👇
-  // Format: { date: 'RRRR-MM-DD', title: 'Nazwa', description: 'Opis' }
-  // ═══════════════════════════════════════════════════════════
   const events = [
     { date: '2026-12-06', title: 'Ogłoszenie startu edycji', description: 'Oficjalne ogłoszenie daty startu nowej edycji Pixelmonii! Szczegóły pojawią się na Discordzie — śledź kanał #｜𝓞𝓖𝓛𝓞𝓢𝓩𝓔𝓝𝓘𝓐▸📢｜, żeby nie przegapić.' },
-    { date: '2026-12-28', title: '🚀 Start Sezonu 6', description: 'Oficjalny start nowej edycji Pixelmonii! Serwer rusza o wyznaczonej dacie — szczegóły na Discordzie.' },
+    { date: '2026-12-28', title: '🎄 Start Sezonu 6', description: 'Oficjalny start nowej edycji Pixelmonii! Serwer rusza o wyznaczonej dacie — szczegóły na Discordzie.' },
   ];
-  // ═══════════════════════════════════════════════════════════
-  // 👆 KONIEC WPISYWANIA EVENTÓW 👆
-  // ═══════════════════════════════════════════════════════════
 
   const calWrap = document.getElementById('calendar-wrap');
   const calGrid = document.getElementById('calGrid');
@@ -242,6 +240,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const classes = ['cal-day'];
       if (isOther) classes.push('other-month');
       if (isToday) classes.push('today');
+      if (dayEvents.length > 0) classes.push('has-event');
 
       html += `<div class="${classes.join(' ')}" data-date="${dateStr}">
         <div class="cal-day-num">${dayNum}</div>
