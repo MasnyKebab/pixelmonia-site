@@ -60,12 +60,12 @@ fetch(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}`)
 })();
 
 // ═══════════════════════════════════════════════════════════
-// ❄️ PADAJĄCY ŚNIEG W HERO ❄️
+// ❄️ LOKALNY ŚNIEG W HERO
 // ═══════════════════════════════════════════════════════════
 (function() {
   const container = document.getElementById('particles');
   if (!container) return;
-  for (let i = 0; i < 60; i++) { 
+  for (let i = 0; i < 40; i++) {
     const p = document.createElement('span');
     p.style.left = Math.random() * 100 + '%';
     p.style.animationDuration = (8 + Math.random() * 10) + 's';
@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 
 // ═══════════════════════════════════════════════════════════
-// LISTA MODÓW (264) — rozwijana, z wyszukiwarką
+// LISTA MODÓW (278) — rozwijana, z wyszukiwarką
 // ═══════════════════════════════════════════════════════════
 (function() {
   const MOD_LIST_RAW = `accessories-fabric-1.1.0-beta.54+1.21.1
@@ -346,7 +346,7 @@ async-fabric-0.2.0+alpha-1.21.1
 athena-fabric-1.21.1-4.0.6
 attributefix-fabric-1.21.1-21.1.3
 automobility-0.5.0.h+1.21.1-fabric
-Axiom-6.1.3-for-MC1.21.1
+Axiom-6.2.0-for-MC1.21.1
 BadOptimizations-2.4.1-1.21.1
 balm-fabric-1.21.1-21.0.67
 beautify-3.7.0-fabric+1.21.1
@@ -378,7 +378,10 @@ Carved Wood-fabric-1.21.1-1.9.8-B
 casino-rocket-additions-1.0.2
 casinorocket-1.0.0
 catchindicator-fabric-3.1.1
-catchrate-display-fabric-2.12.4
+catchrate-display-fabric-2.12.11
+cheeseguard-1.0.0
+Chunky-Fabric-1.4.23
+chunky-offline-v1.1.0
 cicada-lib-0.14.3+1.21-1.21.1
 citresewn-1.2.2+1.21
 cloth-config-15.0.140-fabric
@@ -392,7 +395,6 @@ cobblemon-battle-positions-1.1.3
 Cobblemon-fabric-1.8.4+1.21.1
 cobblemonraiddens-fabric-0.13.5+1.21.1
 CobblemonSizeVariationFabric-1.4.0+1.7.0
-cobblemon_quests-[1.21.1]-fabric-1.2.0
 cobblenav-fabric-2.4.2
 CobbleverseBadges-1.3
 Cobbreeding-fabric-2.4.1
@@ -405,29 +407,31 @@ convenientdecor-0.4.4
 coolrain-1.4.0-1.21.1
 coroutil-fabric-1.21.1-1.3.8
 CrashAssistant-fabric-1.20.2-1.21.4-1.11.12
-CreativeCore_FABRIC_v2.13.48_mc1.21.1
+CreativeCore_FABRIC_v2.13.54_mc1.21.1
 cri-fabric-1.10.1
 ctrlq-fabric-mc1.19.3+-1.9
 customsplashscreen-2.2.2
-cwb-fabric-3.0.0+mc1.21
+cwb-5.0.0+1.21.0.fabric
 Debugify-1.21.1+1.1
 deco_storage-2.0311-beta-1.21.1-fabric
 defaultoptions-fabric-1.21.1-21.1.8
 DetailArmorBar-2.6.3+1.21.1-fabric
+DimensionAccess-1.0
 durabilitytooltip-1.2.0-fabric-mc1.21
 dynamic-fps-3.11.4+minecraft-1.21.0-fabric
 dynamiccrosshair-9.11+1.21.1-fabric
 dynamiccrosshaircompat-4.4+1.21.1-fabric
-dynamicsurroundings-fabric-1.21.1-0.4.6
+dynamicsurroundings-fabric-1.21.1-0.4.9
+emf_compat_core_fabric_1.21.1_2.4.0
 emotecraft-for-MC1.21.1-2.4.12-fabric
 enchdesc-fabric-1.21.1-21.1.11
 enhancedblockentities-0.10.2+1.21
-entityculling-fabric-1.12.1-mc1.21.1
+entityculling-fabric-1.12.2-mc1.21.1
 entity_model_features-3.3.12-1.21-fabric
 entity_texture_features-7.2.7-1.21-fabric
-envelope-fabric-1.21.1-0.8.1
-EuphoriaPatcher-1.10.5-r5.9.3-fabric
-exposure-fabric-1.21.1-1.9.19
+envelope-fabric-1.21.1-0.8.2
+EuphoriaPatcher-1.11.2-r5.10-fabric
+exposure-fabric-1.21.1-1.9.21
 fabric-api-0.116.18+1.21.1
 fabric-language-kotlin-1.14.2+kotlin.2.4.21
 fabrishot-1.14.1
@@ -435,6 +439,8 @@ FallingTree-1.21.1-1.21.1.11
 fancymenu_fabric_3.10.0_MC_1.21.1
 fastquit-3.0.0+1.20.6
 ferritecore-7.0.3-fabric
+flan-1.21.1-1.12.9-fabric
+flan-cobblemon-extension-1.2.0-1.21.1
 ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric
 forgivingvoid-fabric-1.21.1-21.1.7
 formidulus-0.1.2-beta
@@ -446,29 +452,32 @@ fzzy_config-0.7.7+1.21
 geckolib-fabric-1.21.1-4.9.3
 gipples_galore-1.21.1-1.1.2
 globalpacks-fabric-1.21.1-21.0.6
-gravestones-1.4.2+1.21+A
+gravestones-1.4.3+1.21+A
 handcrafted-fabric-1.21.1-4.0.3
 highlight-fabric-1.21-3.0.0
 huge-structure-blocks-fabric-1.1.6
 Iceberg-1.21.1-fabric-1.3.2
 ImmediatelyFast-Fabric-1.6.15+1.21.1
-immersive_melodies-fabric-0.8.0+1.21.1
+immersive_melodies-fabric-0.8.6+1.21.1
 infinite-music-0.4.6
 instantgroup-fabric-1.21.1-1.7.0
 interactic-0.2.3+1.21
 iris-fabric-1.8.14-beta.1+mc1.21.1
+Jade-1.21.1-Fabric-15.10.6
+JadeAddons-1.21.1-Fabric-6.0.3
 just-hammers-fabric-21.1.4
 konkrete_fabric_1.9.9_MC_1.21
 krypton-0.2.8
-lambdynamiclights-4.8.11+1.21.1
+lambdynamiclights-4.8.12+1.21.1
 language-reload-1.7.6+1.21.1
 LegendaryMonuments-Cobbleverse
 LegendaryTooltips-1.21.1-fabric-1.5.5
 lenientdeath-1.2.5+1.21.1
-letsdo-bakery-fabric-2.1.11
-letsdo-brewery-fabric-2.1.13
-letsdo-candlelight-fabric-2.1.15
-letsdo-farm_and_charm-fabric-1.1.29
+letsdo-bakery-fabric-2.1.12
+letsdo-brewery-fabric-2.1.15
+letsdo-candlelight-fabric-2.1.17
+letsdo-farm_and_charm-fabric-1.1.31
+letsdo-foundation-fabric-1.1.0
 letsdo-vinery-fabric-1.5.6
 libjf-3.17.5
 litematica-fabric-1.21-0.19.61
@@ -477,21 +486,20 @@ lootr-fabric-1.21.1-1.11.38.127
 lootrmon-fabric-1.21.1-0.0.0.3
 Luckys-Cozyhome-Refurnished-1.1.20
 LumyMon-0.6.6
-LumyREI-1.1.3
+LumyREI-1.1.4
 malilib-fabric-1.21-0.21.10
 mega_showdown-fabric-1.3.3+1.8.4+1.21.1-release
 melody_fabric_1.0.10_MC_1.21
 midnightlib-fabric-1.10.0+1.21.1
-minecells-2.0.3
+minecells-2.0.4
 minihud-fabric-1.21-0.32.60
 mixintrace-1.1.1+1.17
 moar-concrete-1.3.1
-MobsBeGone-0.0.9
 modefite_item_definitions-1.0.1+1.21.1
 modelfix-1.21-1.6-fabric
 modernfix-fabric-5.25.1+mc1.21.1
 modmenu-11.0.5
-moonlight-1.21.1-3.7.2-fabric
+moonlight-1.21.1-3.8.5-fabric
 morechathistory-1.3.1
 MoreCobblemonTweaks-fabric-1.3.6
 moreculling-fabric-1.21.1-1.0.11
@@ -503,7 +511,6 @@ neruina-3.3.5+1.21.1-fabric
 nethermap-4.0.0-1.21.1
 netherportalfix-fabric-1.21.1-21.1.3
 NoChatReports-FABRIC-1.21.1-v2.9.1
-NoChatRestrictions-Fabric-MC1.21.11-v1.0.3
 notenoughanimations-fabric-1.12.7-mc1.21.1
 notenoughcrashes-fabric-4.4.9+1.21.1
 nuit-fabric-1.0.0-beta.5+mc1.21.1
@@ -514,7 +521,7 @@ os-cobblemon-library-fabric-1.5.2
 owo-lib-0.12.15.4+1.21
 packetfixer-3.3.1-1.20.5-1.21.X-merged
 paginatedadvancements-2.5.1
-particlerain-4.0.3+1.21.1-fabric
+particlerain-4.0.4+1.21.1-fabric
 particle_core-0.3.3+1.21
 particular-1.21.1-Fabric-1.6.1
 PastureLoot-fabric-2.0.0+1.21.1
@@ -527,11 +534,11 @@ playerxp-fabric-1.1.2+1.21.1
 pneumonocore-1.3.1+1.21+A
 pokeblocks-1.4.0-1.21.1
 polymorph-fabric-1.1.0+1.21.1
-polytone-1.21-5.1.3-fabric
+polytone-1.21-5.3.8-fabric
 prickle-fabric-1.21.1-21.1.11
 Prism-1.21.1-fabric-1.0.11
 puzzle-fabric-2.3.0+1.21.1
-PuzzlesLib-v21.1.46-1.21.1-Fabric
+puzzleslib-v21.1.66-mc1.21.1+fabric
 ranged_weapon_api-fabric-3.0.0+1.21.1
 rctapi-fabric-1.21.1-0.16.2-beta
 rctmod-fabric-1.21.1-0.19.2-beta
@@ -545,12 +552,12 @@ respackopts-4.14.0+1.21.1.4
 RoughlyEnoughItems-16.0.799-fabric
 rrls-5.0.11+mc1.21.1-fabric
 SafePastures(Fabric)-1.1.2+1.21.1
-ScalableLux-0.1.0.1+fabric.d0d58ab-all
 Searchables-fabric-1.21.1-1.0.2
 servercore-fabric-1.5.19+1.21.1
 show-me-your-skin-1.11.3+1.21
-skinlayers3d-fabric-1.11.3-mc1.21.1
-sodium-extra-fabric-0.9.4+mc1.21.1
+simplebackups-fabric-4.0.30
+skinlayers3d-fabric-1.12.0-mc1.21.1
+sodium-extra-fabric-0.8.7+mc1.21.1
 sodium-fabric-0.8.13+mc1.21.1
 sophisticatedbackpacks-1.21.1-3.23.4.3.106
 sophisticatedcore-1.21.1-1.2.9.21.168
@@ -560,12 +567,14 @@ soulslike-weaponry-1.4.8-1.21.1-fabric
 sound-physics-remastered-fabric-1.21.1-1.5.2
 soundcontroller-1.2.3-mc1.20.5
 soundsbegone-fabric-1.6.0+mc1.21
+spark-1.10.109-fabric
 spawnnotification-fabric-1.8.4-2.3.0
 spell_engine-fabric-1.10.9+1.21.1
 spell_power-fabric-1.6.0+1.21.1
 StackDeobfuscatorFabric-1.4.3+08e71cc
 StorageDrawers-fabric-1.21.1-13.11.4
-SubtleEffects-fabric-1.21.1-1.15.1
+StreamsReflowing-1.21.1-fabric-2.17.5
+SubtleEffects-fabric-1.21.1-1.15.3
 supermartijn642configlib-1.1.8-fabric-mc1.21
 supermartijn642corelib-1.1.26a-fabric-mc1.21
 tcdcommons-3.12.7+fabric-1.21
@@ -575,15 +584,20 @@ timcore-fabric-1.8.4-1.38.0
 tmcraft-1.4.19+1.8.4
 toms_storage_fabric-1.21-2.4.2
 tooltipfix-1.1.1-1.20
+touch_n_motion_fabric_1.21.1_1.0.5
 trinkets-3.10.0
 true-ending-v1.1.2d
 tweakeroo-fabric-1.21-0.21.61
 VanillaBackport-fabric-1.21.1-1.2.2
 villagerconfig-fabric-4.5.4+1.21.1
-VisualWorkbench-v21.1.0-1.21.1-Fabric
+VisualWorkbench-v21.1.2-1.21.1-Fabric
 voicechat-fabric-1.21.1-2.6.22
+waterframes-FABRIC-mc1.21.1-v3.0.0-alpha.2
+watermedia-3.0.4
+watermedia_binaries-3.0.4
 watut-fabric-1.21.0-1.2.7
 waystones-fabric-1.21.1-21.1.46
+weatherglass-0.6.2-1.21.1-fabric
 windy-1.1.1+1.21-fabric
 withering-heights-v1.1b
 xaerominimap-fabric-1.21.1-26.6.0
@@ -631,3 +645,34 @@ zoomify-2.15.2+1.21.1`;
 
   count.textContent = `${mods.length} modów`;
 })();
+
+// ═══════════════════════════════════════════════════════════
+// 🎄 DYNAMICZNE ELEMENTY ŚWIĄTECZNE 🎄
+// ═══════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', function() {
+
+  // 1. Girlanda świetlna
+  const lightsContainer = document.createElement('div');
+  lightsContainer.className = 'christmas-lights';
+  for (let i = 0; i < 50; i++) {
+    const light = document.createElement('div');
+    light.className = 'light';
+    lightsContainer.appendChild(light);
+  }
+  document.body.appendChild(lightsContainer);
+
+  // 2. Globalny padający śnieg
+  const globalSnow = document.createElement('div');
+  globalSnow.className = 'global-snow';
+  for (let i = 0; i < 80; i++) {
+    const flake = document.createElement('span');
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.animationDuration = (5 + Math.random() * 10) + 's';
+    flake.style.animationDelay = (Math.random() * 10) + 's';
+    flake.style.width = flake.style.height = (2 + Math.random() * 4) + 'px';
+    flake.style.opacity = Math.random() * 0.8 + 0.2;
+    globalSnow.appendChild(flake);
+  }
+  document.body.appendChild(globalSnow);
+
+});

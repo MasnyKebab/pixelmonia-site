@@ -1,10 +1,10 @@
 :root {
-  --bg-1: #0b1325; /* Ciemny zimowy granat */
-  --bg-2: #162544; /* Jaśniejszy granat */
-  --green: #ef4444; /* Świąteczna czerwień (zastępuje zieleń) */
-  --gold: #fbbf24; /* Złote akcenty */
-  --purple: #60a5fa; /* Mroźny błękit */
-  --blue: #f8fafc; /* Śnieżna biel */
+  --bg-1: #0b1325;
+  --bg-2: #162544;
+  --green: #ef4444;
+  --gold: #fbbf24;
+  --purple: #60a5fa;
+  --blue: #f8fafc;
   --text: #ffffff;
   --muted: rgba(255,255,255,0.7);
   --card: rgba(255,255,255,0.06);
@@ -94,18 +94,6 @@ nav.scrolled {
 .hero-floats img:nth-child(3) { top: 18%; right: 6%; animation-delay: 3s; }
 .hero-floats img:nth-child(4) { top: 68%; right: 4%; animation-delay: 4.5s; }
 @keyframes float { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-25px) rotate(2deg)} }
-
-.particles { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.particles span {
-  position: absolute; border-radius: 50%;
-  animation: particle-fall linear infinite; /* Zmieniono na opadanie */
-}
-@keyframes particle-fall {
-  0% { transform: translateY(-10vh) scale(0.8); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(100vh) scale(1.2); opacity: 0; }
-}
 
 .badge {
   display: inline-flex; align-items: center; gap: 8px;
@@ -437,4 +425,98 @@ footer { border-top: 1px solid var(--border); padding: 60px 0 30px; background: 
   .cal-day { min-height: 70px; padding: 4px; }
   .cal-event { display: none; }
   .cal-day.has-event::after { content: '•'; color: var(--green); font-size: 1.5rem; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════ */
+/* 🎄 GIRLANDA ŚWIETLNA 🎄 */
+/* ═══════════════════════════════════════════ */
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 101; /* Nad nawigacją */
+  pointer-events: none;
+}
+.christmas-lights::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+}
+.light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: relative;
+  top: -4px;
+  animation: blink-light 2s infinite alternate;
+}
+.light:nth-child(odd) { background: #ef4444; box-shadow: 0 0 10px #ef4444, 0 0 20px #ef4444; animation-delay: 0s; }
+.light:nth-child(even) { background: #fbbf24; box-shadow: 0 0 10px #fbbf24, 0 0 20px #fbbf24; animation-delay: 1s; }
+.light:nth-child(3n) { background: #60a5fa; box-shadow: 0 0 10px #60a5fa, 0 0 20px #60a5fa; animation-delay: 0.5s; }
+@keyframes blink-light {
+  0% { opacity: 0.3; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ═══════════════════════════════════════════ */
+/* ❄️ GLOBALNY ŚNIEG ❄️ */
+/* ═══════════════════════════════════════════ */
+.global-snow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50; /* Pod nawigacją (100), nad tłem (0) */
+  overflow: hidden;
+}
+.global-snow span {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255,255,255,0.8);
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+  0% { transform: translateY(-10vh) translateX(0) scale(0.8); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(110vh) translateX(30px) scale(1.2); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════ */
+/* 🎅 MIKOŁAJ NA SANIACH 🎅 */
+/* ═══════════════════════════════════════════ */
+.santa-sleigh {
+  position: fixed;
+  top: 15%;
+  left: -300px;
+  z-index: 999;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6)) drop-shadow(0 0 30px rgba(251,191,36,0.3));
+  animation: fly-santa 18s linear forwards;
+}
+.santa-sleigh svg {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+@keyframes fly-santa {
+  0%   { transform: translateX(-300px) translateY(0)     rotate(0deg);   opacity: 0; }
+  5%   { opacity: 1; }
+  25%  { transform: translateX(25vw)   translateY(-40px) rotate(4deg); }
+  50%  { transform: translateX(50vw)   translateY(20px)  rotate(-4deg); }
+  75%  { transform: translateX(75vw)   translateY(-30px) rotate(4deg); }
+  95%  { opacity: 1; }
+  100% { transform: translateX(110vw)  translateY(0)     rotate(0deg);   opacity: 0; }
 }
