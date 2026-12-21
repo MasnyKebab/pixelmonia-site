@@ -95,6 +95,16 @@ nav.scrolled {
 .hero-floats img:nth-child(4) { top: 68%; right: 4%; animation-delay: 4.5s; }
 @keyframes float { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-25px) rotate(2deg)} }
 
+.particles { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.particles span {
+  position: absolute;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, rgba(220,235,255,0.8) 55%, rgba(200,220,255,0) 100%);
+  border-radius: 50%;
+  animation: snow-fall linear infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
 .badge {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 18px;
@@ -374,7 +384,7 @@ nav.scrolled {
 .faq-answer { padding: 0 24px 20px; color: var(--muted); line-height: 1.6; }
 
 .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-.news-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.3s, box-shadow 0.3s; }
+.news-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit; transition: transform 0.3s, box-shadow 0.3s; position: relative; }
 .news-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(251, 191, 36, 0.15); }
 .news-thumb { height: 180px; background: rgba(0,0,0,0.3); position: relative; display: flex; align-items: center; justify-content: center; }
 .news-thumb img { max-height: 120px; image-rendering: pixelated; transition: transform 0.3s; }
@@ -438,7 +448,7 @@ footer { border-top: 1px solid var(--border); padding: 60px 0 30px; background: 
   height: 25px;
   display: flex;
   justify-content: space-around;
-  z-index: 101; /* Nad nawigacją */
+  z-index: 101;
   pointer-events: none;
 }
 .christmas-lights::before {
@@ -477,46 +487,89 @@ footer { border-top: 1px solid var(--border); padding: 60px 0 30px; background: 
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 50; /* Pod nawigacją (100), nad tłem (0) */
+  z-index: 50;
   overflow: hidden;
 }
 .global-snow span {
   position: absolute;
-  background: #fff;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, rgba(220,235,255,0.8) 55%, rgba(200,220,255,0) 100%);
   border-radius: 50%;
-  box-shadow: 0 0 10px rgba(255,255,255,0.8);
   animation: snow-fall linear infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
+
 @keyframes snow-fall {
-  0% { transform: translateY(-10vh) translateX(0) scale(0.8); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(110vh) translateX(30px) scale(1.2); opacity: 0; }
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  8% { opacity: 1; }
+  25% { transform: translateY(30vh) translateX(var(--sway, 20px)) rotate(90deg); }
+  50% { transform: translateY(55vh) translateX(calc(var(--sway, 20px) * -1)) rotate(180deg); }
+  75% { transform: translateY(80vh) translateX(var(--sway, 20px)) rotate(270deg); }
+  92% { opacity: 1; }
+  100% {
+    transform: translateY(110vh) translateX(0) rotate(360deg);
+    opacity: 0;
+  }
 }
 
 /* ═══════════════════════════════════════════ */
-/* 🎅 MIKOŁAJ NA SANIACH 🎅 */
+/* 🎵 PRZYCISK MUZYKI 🎵 */
 /* ═══════════════════════════════════════════ */
-.santa-sleigh {
+.music-toggle {
   position: fixed;
-  top: 15%;
-  left: -300px;
+  bottom: 24px;
+  left: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  border: 2px solid #fbbf24;
+  cursor: pointer;
   z-index: 999;
+  padding: 0;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+  color: #fff;
+}
+.music-toggle:hover { transform: scale(1.1); box-shadow: 0 10px 25px rgba(239, 68, 68, 0.6); }
+.music-toggle:active { transform: scale(0.95); }
+.music-toggle.playing { animation: music-pulse 1.5s ease-in-out infinite; }
+@keyframes music-pulse {
+  0%, 100% { box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4), 0 0 20px rgba(251, 191, 36, 0.3); }
+  50% { box-shadow: 0 8px 30px rgba(239, 68, 68, 0.7), 0 0 40px rgba(251, 191, 36, 0.5); }
+}
+.music-toggle .music-icon { pointer-events: none; user-select: none; line-height: 1; }
+@media (max-width: 600px) {
+  .music-toggle { bottom: 16px; left: 16px; width: 44px; height: 44px; font-size: 1.1rem; }
+}
+
+/* ❄️ Śnieg na kartach – organiczna fala (SVG) */
+.news-card { position: relative; }
+
+.step-card::after,
+.feature-card::after,
+.info-card::after,
+.news-card::after,
+.single-lane::after,
+.pokedex-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 22' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L300,0 L300,15 Q285,10 270,13 Q255,16 240,11 Q225,6 210,10 Q195,14 180,12 Q165,10 150,11 Q135,12 120,11 Q105,10 90,11 Q75,12 60,11 Q45,10 30,12 Q15,14 0,13 Z' fill='white'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   pointer-events: none;
-  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6)) drop-shadow(0 0 30px rgba(251,191,36,0.3));
-  animation: fly-santa 18s linear forwards;
-}
-.santa-sleigh svg {
-  display: block;
-  width: 220px;
-  height: auto;
-}
-@keyframes fly-santa {
-  0%   { transform: translateX(-300px) translateY(0)     rotate(0deg);   opacity: 0; }
-  5%   { opacity: 1; }
-  25%  { transform: translateX(25vw)   translateY(-40px) rotate(4deg); }
-  50%  { transform: translateX(50vw)   translateY(20px)  rotate(-4deg); }
-  75%  { transform: translateX(75vw)   translateY(-30px) rotate(4deg); }
-  95%  { opacity: 1; }
-  100% { transform: translateX(110vw)  translateY(0)     rotate(0deg);   opacity: 0; }
+  z-index: 3;
+  filter: drop-shadow(0 2px 3px rgba(80, 120, 180, 0.35));
 }

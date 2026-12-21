@@ -9,6 +9,124 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* ═══════════════════════════════════════ */
+  /* 🎄 LICZNIK DO STARTU EDYCJI            */
+  /* ═══════════════════════════════════════ */
+  .countdown {
+    margin: 12px auto 40px;
+    max-width: 640px;
+    padding: 22px 28px 20px;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(251, 191, 36, 0.1));
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.25), inset 0 0 30px rgba(251, 191, 36, 0.05);
+  }
+  .countdown::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ef4444, #fbbf24, #ef4444, #fbbf24, #ef4444);
+    background-size: 200% 100%;
+    animation: countdown-shine 4s linear infinite;
+  }
+  @keyframes countdown-shine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  .countdown-title {
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+  }
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 12px;
+    padding: 12px 6px 10px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .countdown-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.15), transparent 60%);
+    pointer-events: none;
+  }
+  .countdown-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.2);
+  }
+  .countdown-num {
+    font-family: 'Courier New', monospace;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.6), 0 0 40px rgba(239, 68, 68, 0.4);
+    animation: countdown-pulse 2s ease-in-out infinite;
+  }
+  @keyframes countdown-pulse {
+    0%, 100% { text-shadow: 0 0 20px rgba(251, 191, 36, 0.6), 0 0 40px rgba(239, 68, 68, 0.4); }
+    50% { text-shadow: 0 0 28px rgba(251, 191, 36, 0.95), 0 0 55px rgba(239, 68, 68, 0.65); }
+  }
+  .countdown-label {
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 6px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+  .countdown-started-msg {
+    display: none;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--green);
+    text-align: center;
+    padding: 12px 0;
+    text-shadow: 0 0 25px rgba(239, 68, 68, 0.8);
+    animation: countdown-glow 1.2s ease-in-out infinite;
+  }
+  @keyframes countdown-glow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.03); }
+  }
+  .countdown.started .countdown-grid { display: none; }
+  .countdown.started .countdown-started-msg { display: block; }
+  .countdown.started .countdown-title { color: var(--green); text-shadow: 0 0 15px rgba(239, 68, 68, 0.6); }
+
+  @media (max-width: 600px) {
+    .countdown { padding: 18px 14px 16px; }
+    .countdown-num { font-size: 1.6rem; }
+    .countdown-grid { gap: 6px; }
+    .countdown-title { font-size: 0.7rem; }
+    .countdown-label { font-size: 0.58rem; }
+  }
+</style>
 </head>
 <body>
 
@@ -34,19 +152,42 @@
 <section class="hero">
   <div class="hero-floats" id="parallaxLayer">
     <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/471.png" alt="">
-    <img src="https://img.pokemondb.net/sprites/omega-ruby-alpha-sapphire/dex/normal/delibird.png" alt="">
-    <img src="https://img.pokemondb.net/sprites/omega-ruby-alpha-sapphire/dex/normal/snover.png" alt="">
-    <img src="https://img.pokemondb.net/sprites/omega-ruby-alpha-sapphire/dex/normal/stantler.png" alt="">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/234.png" alt="">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/991.png" alt="">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/459.png" alt="">
   </div>
   <div class="particles" id="particles"></div>
   <div class="container">
     <div class="badge reveal">
-      <span>🎄 Świąteczny Start: 28.12.26 🎁</span><span class="badge-cursor"></span>
+      <span>🎄 Start Sezonu 6: 28.12.26 · 18:00 🎁</span><span class="badge-cursor"></span>
     </div>
     <h1 class="reveal reveal-delay-1">Świąteczna Przygoda<br>z Cobblemon</h1>
     <p class="hero-sub reveal reveal-delay-2" id="typewriter" data-text="Miejsce, gdzie możesz rywalizować i kolekcjonować. Wesołych Świąt od społeczności Pixelmonia!"></p>
 
-    <div class="status-box reveal reveal-delay-3">
+    <div class="countdown reveal reveal-delay-3" id="countdown">
+      <div class="countdown-title">🎄 Do startu Sezonu 6 zostało 🎄</div>
+      <div class="countdown-grid">
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-days">--</span>
+          <span class="countdown-label">dni</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-hours">--</span>
+          <span class="countdown-label">godzin</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-minutes">--</span>
+          <span class="countdown-label">minut</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-seconds">--</span>
+          <span class="countdown-label">sekund</span>
+        </div>
+      </div>
+      <div class="countdown-started-msg">🚀 START! Zapraszamy na serwer!</div>
+    </div>
+
+    <div class="status-box reveal reveal-delay-4">
       <div class="status-line">
         <span class="dot" id="statusDot"></span>
         <span id="statusText">Sprawdzanie statusu...</span>
@@ -57,7 +198,7 @@
       </div>
     </div>
 
-    <div class="hero-buttons reveal reveal-delay-4">
+    <div class="hero-buttons reveal reveal-delay-5">
       <a href="https://discord.gg/GnqEEMP2zh" class="btn-primary" target="_blank" rel="noopener">💬 Dołącz na Discord</a>
       <a href="https://www.cobbleverseguides.com/" class="btn-secondary" target="_blank" rel="noopener">📖 Przeglądaj Wiki</a>
     </div>
@@ -99,7 +240,7 @@
 <section class="section section-start" id="start">
   <div class="container">
     <div class="section-header reveal">
-      <h2>⛄ Jak zacząć?</h2>
+      <h2>⛄ Jak zacząć? 🎄</h2>
       <p>Trzy kroki i jesteś w grze.</p>
     </div>
     <div class="steps-grid">
@@ -134,7 +275,7 @@
 <section class="section section-why" id="why">
   <div class="container">
     <div class="section-header reveal">
-      <h2>💎 Dlaczego Pixelmonia?</h2>
+      <h2>💎 Dlaczego Pixelmonia? 🎁</h2>
       <p>Bo nie jesteśmy kolejnym pustym serwerem.</p>
     </div>
     <div class="features-grid">
@@ -166,7 +307,7 @@
 <section class="section section-info" id="info">
   <div class="container">
     <div class="section-header reveal">
-      <h2>📊 Informacje o serwerze</h2>
+      <h2>📊 Informacje o serwerze 🎄</h2>
       <p>Wszystko, co musisz wiedzieć przed dołączeniem.</p>
     </div>
 
@@ -220,15 +361,15 @@
     </div>
 
     <div class="mod-list-section reveal">
-            <button class="mod-list-toggle" id="modListToggle">
+      <button class="mod-list-toggle" id="modListToggle">
         <span class="toggle-icon">▶</span>
         <span class="toggle-text">Pełna lista modów</span>
-        <span class="toggle-count">278</span>
+        <span class="toggle-count">282</span>
       </button>
       <div class="mod-list-content" id="modListContent">
         <div class="mod-search-wrap">
           <input type="text" class="mod-search" id="modSearch" placeholder="🔍 Szukaj moda...">
-          <span class="mod-count" id="modCount">278 modów</span>
+          <span class="mod-count" id="modCount">282 modów</span>
         </div>
         <div class="mod-grid" id="modGrid"></div>
       </div>
@@ -245,7 +386,7 @@
 <section class="section section-lanes" id="lanes">
   <div class="container">
     <div class="section-header reveal">
-      <h2>🏆 Rywalizacja</h2>
+      <h2>🏆 Rywalizacja ❄️</h2>
       <p>Dominuj w rankingu, buduj drużynę i wygrywaj turnieje.</p>
     </div>
     <div class="single-lane reveal tilt">
@@ -288,7 +429,7 @@
 <section class="section section-kalendarz" id="kalendarz">
   <div class="container">
     <div class="section-header reveal">
-      <h2>📅 Kalendarz Eventów</h2>
+      <h2>📅 Kalendarz Eventów 🎅</h2>
       <p>Sprawdź, co się dzieje na serwerze.</p>
     </div>
     <div id="calendar-wrap" class="reveal">
@@ -323,7 +464,7 @@
 <section class="section section-faq" id="faq">
   <div class="container">
     <div class="section-header reveal">
-      <h2>❓ Najczęstsze pytania</h2>
+      <h2>❓ Najczęstsze pytania 🎄</h2>
       <p>Krótkie odpowiedzi na to, o co pytacie najczęściej.</p>
     </div>
     <div class="faq-list reveal">
@@ -341,7 +482,7 @@
       </details>
       <details class="faq-item">
         <summary>Kiedy startuje Sezon 6?</summary>
-        <div class="faq-answer">Startujemy już 28 grudnia 2026! Zbiórka na Discordzie, tam pojawią się wszystkie szczegóły.</div>
+        <div class="faq-answer">Startujemy <strong>28 grudnia 2026 o godzinie 18:00</strong>! Zbiórka na Discordzie, tam pojawią się wszystkie szczegóły.</div>
       </details>
     </div>
   </div>
@@ -356,13 +497,13 @@
 <section class="section section-news" id="news">
   <div class="container">
     <div class="section-header reveal">
-      <h2>📰 Najnowsze z Pixelmonii</h2>
+      <h2>📰 Najnowsze z Pixelmonii 🎁</h2>
       <p>Aktualizacje, eventy i wydarzenia społeczności.</p>
     </div>
     <div class="news-grid">
       <a href="https://discord.gg/GnqEEMP2zh" class="news-card reveal reveal-delay-1 tilt" target="_blank" rel="noopener">
         <div class="news-thumb"><span class="news-tag purple">Sezon 6</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt=""></div>
-        <div class="news-body"><h3>Świąteczny Start Sezonu 6</h3><p>Nowy sezon pełen świeżej zawartości, nagród i niespodzianek. Odpalamy 28 grudnia!</p><div class="news-date">📅 28.12.2026</div></div>
+        <div class="news-body"><h3>Świąteczny Start Sezonu 6</h3><p>Nowy sezon pełen świeżej zawartości, nagród i niespodzianek. Odpalamy 28 grudnia o 18:00!</p><div class="news-date">📅 28.12.2026 · 18:00</div></div>
       </a>
       <a href="https://discord.gg/GnqEEMP2zh" class="news-card reveal reveal-delay-2 tilt" target="_blank" rel="noopener">
         <div class="news-thumb"><span class="news-tag gold">Turniej</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/130.png" alt=""></div>
@@ -380,7 +521,7 @@
       <div class="footer-col"><h4>Społeczność</h4><a href="https://discord.gg/GnqEEMP2zh" target="_blank" rel="noopener">Discord</a><a href="staff.html">Staff</a><a href="rules.html">Zasady</a><a href="https://www.cobbleverseguides.com/" target="_blank" rel="noopener">Wiki</a></div>
       <div class="footer-col"><h4>Serwer</h4><a href="#" onclick="copyIp();return false;">Kopiuj IP</a><a href="#">Status</a></div>
     </div>
-    <div class="footer-bottom">© 2026 Pixelmonia · Pixelmonia.pl · 🎅 Wesołych Świąt! · Niepowiązane z Mojang, Nintendo ani The Pokémon Company.</div>
+    <div class="footer-bottom">© 2026 Pixelmonia · Pixelmonia.pl · 🎅 Start: 28.12.26 · Niepowiązane z Mojang, Nintendo ani The Pokémon Company.</div>
   </div>
 </footer>
 
@@ -389,6 +530,66 @@
 </a>
 
 <script src="script.js"></script>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="PadaSnieg.mp3" type="audio/mpeg">
+</audio>
+<button id="musicToggle" class="music-toggle" aria-label="Włącz/wyłącz muzykę" title="Włącz/wyłącz muzykę">
+  <span class="music-icon">🔇</span>
+</button>
+<script>
+(function() {
+  const STORAGE_KEY = 'pixelmonia_music';
+  const musicBtn = document.getElementById('musicToggle');
+  const audio = document.getElementById('bgMusic');
+  if (!musicBtn || !audio) return;
+  audio.volume = 0.5;
+  
+  function updateUI(playing) {
+    musicBtn.classList.toggle('playing', playing);
+    const icon = musicBtn.querySelector('.music-icon');
+    if (icon) icon.textContent = playing ? '🔊' : '🔇';
+  }
+  
+  if (localStorage.getItem(STORAGE_KEY) === 'on') {
+    const p = audio.play();
+    if (p && p.then) {
+      p.then(() => updateUI(true)).catch(() => {
+        updateUI(false);
+        const resume = function(e) {
+          if (e.target === musicBtn) return;
+          if (localStorage.getItem(STORAGE_KEY) === 'on' && audio.paused) {
+            audio.play().then(() => {
+              updateUI(true);
+              document.removeEventListener('click', resume);
+            }).catch(() => {});
+          }
+        };
+        document.addEventListener('click', resume);
+      });
+    } else {
+      updateUI(true);
+    }
+  }
+  
+  musicBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (audio.paused) {
+      audio.play().then(() => {
+        localStorage.setItem(STORAGE_KEY, 'on');
+        updateUI(true);
+      }).catch(err => console.log('Audio:', err));
+    } else {
+      audio.pause();
+      localStorage.setItem(STORAGE_KEY, 'off');
+      updateUI(false);
+    }
+  });
+  
+  audio.addEventListener('play', () => updateUI(true));
+  audio.addEventListener('pause', () => updateUI(false));
+})();
+</script>
 
 </body>
 </html>

@@ -10,9 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-  /* ═══════════════════════════════════════════ */
-  /* HERO ZASAD */
-  /* ═══════════════════════════════════════════ */
   .rules-hero {
     padding: 100px 0 60px;
     text-align: center;
@@ -81,9 +78,6 @@
     animation: pulse 2s infinite;
   }
 
-  /* ═══════════════════════════════════════════ */
-  /* SPIS TREŚCI */
-  /* ═══════════════════════════════════════════ */
   .rules-toc {
     background: linear-gradient(135deg, rgba(239, 68, 68, 0.06), rgba(251, 191, 36, 0.03));
     border: 1px solid rgba(239, 68, 68, 0.25);
@@ -153,9 +147,6 @@
     transform: translateX(4px);
   }
 
-  /* ═══════════════════════════════════════════ */
-  /* SEKCJE ZASAD */
-  /* ═══════════════════════════════════════════ */
   .rule-section {
     padding: 60px 0;
     border-bottom: 1px solid var(--border);
@@ -222,9 +213,6 @@
     line-height: 1.6;
   }
 
-  /* ═══════════════════════════════════════════ */
-  /* LISTA ZASAD */
-  /* ═══════════════════════════════════════════ */
   .rule-list {
     list-style: none;
     display: flex;
@@ -310,9 +298,6 @@
     border-color: #8b95f5;
   }
 
-  /* ═══════════════════════════════════════════ */
-  /* WARNING BOX */
-  /* ═══════════════════════════════════════════ */
   .warning-box {
     background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(239, 68, 68, 0.04));
     border: 1px solid rgba(251, 191, 36, 0.4);
@@ -357,9 +342,6 @@
     margin: 0;
   }
 
-  /* ═══════════════════════════════════════════ */
-  /* ANIMACJE WEJŚCIA */
-  /* ═══════════════════════════════════════════ */
   .rule-section {
     opacity: 0;
     transform: translateY(30px);
@@ -370,9 +352,37 @@
     transform: translateY(0);
   }
 
-  /* ═══════════════════════════════════════════ */
-  /* RESPONSIVE */
-  /* ═══════════════════════════════════════════ */
+  /* 🎵 Przycisk muzyki */
+  .music-toggle {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    border: 2px solid #fbbf24;
+    cursor: pointer;
+    z-index: 999;
+    padding: 0;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+    color: #fff;
+  }
+  .music-toggle:hover { transform: scale(1.1); box-shadow: 0 10px 25px rgba(239, 68, 68, 0.6); }
+  .music-toggle:active { transform: scale(0.95); }
+  .music-toggle.playing { animation: music-pulse 1.5s ease-in-out infinite; }
+  @keyframes music-pulse {
+    0%, 100% { box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4), 0 0 20px rgba(251, 191, 36, 0.3); }
+    50% { box-shadow: 0 8px 30px rgba(239, 68, 68, 0.7), 0 0 40px rgba(251, 191, 36, 0.5); }
+  }
+  .music-toggle .music-icon { pointer-events: none; user-select: none; line-height: 1; }
+
   @media (max-width: 700px) {
     .rules-hero { padding: 60px 0 40px; }
     .rules-hero-icon { font-size: 3rem; }
@@ -394,6 +404,7 @@
     .rule-list li:hover { transform: translateX(2px); }
     .rules-toc { padding: 20px; }
     .rules-toc ol { grid-template-columns: 1fr; }
+    .music-toggle { bottom: 16px; left: 16px; width: 44px; height: 44px; font-size: 1.1rem; }
   }
 </style>
 </head>
@@ -419,7 +430,7 @@
 <section class="rules-hero">
   <div class="container">
     <span class="rules-hero-icon">📜</span>
-    <h1>Zasady serwera</h1>
+    <h1>🎄 Zasady serwera 🎅</h1>
     <p>Przeczytaj uważnie przed rozpoczęciem gry. Nieznajomość zasad nie zwalnia z ich przestrzegania.</p>
     <div class="rules-updated">Ostatnia aktualizacja: 07.12.2026</div>
   </div>
@@ -436,7 +447,7 @@
   </div>
 
   <div class="rules-toc">
-    <h3>📋 Spis treści</h3>
+    <h3>📋 Spis treści 🎁</h3>
     <ol>
       <li><a href="#chat">Zasady czatu</a></li>
       <li><a href="#voice">Czat głosowy</a></li>
@@ -560,6 +571,13 @@
   </div>
 </footer>
 
+<audio id="bgMusic" loop preload="auto">
+  <source src="PadaSnieg.mp3" type="audio/mpeg">
+</audio>
+<button id="musicToggle" class="music-toggle" aria-label="Włącz/wyłącz muzykę" title="Włącz/wyłącz muzykę">
+  <span class="music-icon">🔇</span>
+</button>
+
 <script>
   const SERVER_IP = "Pixelmonia.pl";
   function copyIp() {
@@ -593,6 +611,94 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
     sections.forEach(s => observer.observe(s));
   });
+
+  // 🎄 Girlanda świetlna
+  const lightsContainer = document.createElement('div');
+  lightsContainer.className = 'christmas-lights';
+  for (let i = 0; i < 50; i++) {
+    const light = document.createElement('div');
+    light.className = 'light';
+    lightsContainer.appendChild(light);
+  }
+  document.body.appendChild(lightsContainer);
+
+  // ❄️ Globalny padający śnieg
+  const globalSnow = document.createElement('div');
+  globalSnow.className = 'global-snow';
+  for (let i = 0; i < 100; i++) {
+    const flake = document.createElement('span');
+    const depth = Math.random();
+    const size = 2 + depth * 6;
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.width = flake.style.height = size + 'px';
+    flake.style.animationDuration = (8 + (1 - depth) * 12) + 's';
+    flake.style.animationDelay = -(Math.random() * 20) + 's';
+    flake.style.setProperty('--sway', (Math.random() * 40 - 20).toFixed(1) + 'px');
+    if (depth > 0.75) {
+      flake.style.filter = 'blur(' + (1 + depth * 1.5) + 'px)';
+      flake.style.opacity = 0.9;
+    } else if (depth > 0.4) {
+      flake.style.filter = 'blur(0.5px)';
+      flake.style.opacity = 0.7;
+    } else {
+      flake.style.opacity = 0.4;
+    }
+    globalSnow.appendChild(flake);
+  }
+  document.body.appendChild(globalSnow);
+
+  // 🎵 Muzyka
+  (function() {
+    const STORAGE_KEY = 'pixelmonia_music';
+    const musicBtn = document.getElementById('musicToggle');
+    const audio = document.getElementById('bgMusic');
+    if (!musicBtn || !audio) return;
+    audio.volume = 0.5;
+
+    function updateUI(playing) {
+      musicBtn.classList.toggle('playing', playing);
+      const icon = musicBtn.querySelector('.music-icon');
+      if (icon) icon.textContent = playing ? '🔊' : '🔇';
+    }
+
+    if (localStorage.getItem(STORAGE_KEY) === 'on') {
+      const p = audio.play();
+      if (p && p.then) {
+        p.then(() => updateUI(true)).catch(() => {
+          updateUI(false);
+          const resume = function(e) {
+            if (e.target === musicBtn) return;
+            if (localStorage.getItem(STORAGE_KEY) === 'on' && audio.paused) {
+              audio.play().then(() => {
+                updateUI(true);
+                document.removeEventListener('click', resume);
+              }).catch(() => {});
+            }
+          };
+          document.addEventListener('click', resume);
+        });
+      } else {
+        updateUI(true);
+      }
+    }
+
+    musicBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      if (audio.paused) {
+        audio.play().then(() => {
+          localStorage.setItem(STORAGE_KEY, 'on');
+          updateUI(true);
+        }).catch(err => console.log('Audio:', err));
+      } else {
+        audio.pause();
+        localStorage.setItem(STORAGE_KEY, 'off');
+        updateUI(false);
+      }
+    });
+
+    audio.addEventListener('play', () => updateUI(true));
+    audio.addEventListener('pause', () => updateUI(false));
+  })();
 </script>
 
 </body>

@@ -35,8 +35,8 @@ fetch(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}`)
   .catch(() => {
     const text = document.getElementById('statusText');
     const dot = document.getElementById('statusDot');
-    if(text) text.textContent = 'Status niedostępny';
-    if(dot) dot.classList.add('offline');
+    if (text) text.textContent = 'Status niedostępny';
+    if (dot) dot.classList.add('offline');
   });
 
 // ═══════════════════════════════════════════════════════════
@@ -60,19 +60,28 @@ fetch(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}`)
 })();
 
 // ═══════════════════════════════════════════════════════════
-// ❄️ LOKALNY ŚNIEG W HERO
+// ❄️ PADAJĄCY ŚNIEG W HERO (ulepszony)
 // ═══════════════════════════════════════════════════════════
 (function() {
   const container = document.getElementById('particles');
   if (!container) return;
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 50; i++) {
     const p = document.createElement('span');
+    const depth = Math.random();
+    const size = 2 + depth * 5;
     p.style.left = Math.random() * 100 + '%';
-    p.style.animationDuration = (8 + Math.random() * 10) + 's';
-    p.style.animationDelay = (Math.random() * 10) + 's';
-    p.style.width = p.style.height = (3 + Math.random() * 4) + 'px';
-    p.style.background = '#ffffff';
-    p.style.boxShadow = '0 0 10px rgba(255,255,255,0.8)';
+    p.style.width = p.style.height = size + 'px';
+    p.style.animationDuration = (10 + (1 - depth) * 10) + 's';
+    p.style.animationDelay = -(Math.random() * 15) + 's';
+    p.style.setProperty('--sway', (Math.random() * 30 - 15).toFixed(1) + 'px');
+    if (depth > 0.7) {
+      p.style.filter = 'blur(' + (0.5 + depth) + 'px)';
+      p.style.opacity = 0.9;
+    } else if (depth > 0.35) {
+      p.style.opacity = 0.65;
+    } else {
+      p.style.opacity = 0.4;
+    }
     container.appendChild(p);
   }
 })();
@@ -160,6 +169,42 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // ═══════════════════════════════════════════════════════════
+// 🎄 LICZNIK DO STARTU EDYCJI (28.12.2026 18:00 CET)
+// ═══════════════════════════════════════════════════════════
+(function() {
+  const target = new Date('2026-12-28T18:00:00+01:00').getTime();
+  const daysEl = document.getElementById('cd-days');
+  const hoursEl = document.getElementById('cd-hours');
+  const minutesEl = document.getElementById('cd-minutes');
+  const secondsEl = document.getElementById('cd-seconds');
+  const wrap = document.getElementById('countdown');
+  if (!daysEl || !wrap) return;
+
+  function tick() {
+    const now = Date.now();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      wrap.classList.add('started');
+      return;
+    }
+
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    daysEl.textContent = String(d).padStart(2, '0');
+    hoursEl.textContent = String(h).padStart(2, '0');
+    minutesEl.textContent = String(m).padStart(2, '0');
+    secondsEl.textContent = String(s).padStart(2, '0');
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// ═══════════════════════════════════════════════════════════
 // WŁASNY KALENDARZ
 // ═══════════════════════════════════════════════════════════
 (function() {
@@ -169,8 +214,8 @@ document.addEventListener('DOMContentLoaded', function() {
   ];
 
   const events = [
-    { date: '2026-12-06', title: 'Ogłoszenie startu edycji', description: 'Oficjalne ogłoszenie daty startu nowej edycji Pixelmonii! Szczegóły pojawią się na Discordzie — śledź kanał #｜𝓞𝓖𝓛𝓞𝓢𝓩𝓔𝓝𝓘𝓐▸📢｜, żeby nie przegapić.' },
-    { date: '2026-12-28', title: '🎄 Start Sezonu 6', description: 'Oficjalny start nowej edycji Pixelmonii! Serwer rusza o wyznaczonej dacie — szczegóły na Discordzie.' },
+    { date: '2026-12-06', title: 'Ogłoszenie startu edycji', description: 'Oficjalne ogłoszenie daty startu nowej edycji Pixelmonii! Szczegóły na Discordzie.' },
+    { date: '2026-12-28', title: '🎄 Start Sezonu 6', description: 'Oficjalny start nowej edycji Pixelmonii! Serwer rusza 28.12.2026 o godzinie 18:00. Szczegóły na Discordzie.' },
   ];
 
   const calWrap = document.getElementById('calendar-wrap');
@@ -193,37 +238,30 @@ document.addEventListener('DOMContentLoaded', function() {
   function renderCalendar() {
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
-
     calTitle.textContent = `${MONTHS_PL[month]} ${year}`;
 
     const firstDay = new Date(year, month, 1).getDay();
     const startOffset = (firstDay + 6) % 7;
-
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const daysInPrevMonth = new Date(year, month, 0).getDate();
 
     let html = '';
     for (let i = 0; i < 42; i++) {
       let dayNum, cellMonth, cellYear, isOther = false;
-
       if (i < startOffset) {
         dayNum = daysInPrevMonth - (startOffset - i) + 1;
-        cellMonth = month - 1;
-        cellYear = year;
+        cellMonth = month - 1; cellYear = year;
         if (cellMonth < 0) { cellMonth = 11; cellYear--; }
         isOther = true;
       } else if (i >= startOffset + daysInMonth) {
         dayNum = i - (startOffset + daysInMonth) + 1;
-        cellMonth = month + 1;
-        cellYear = year;
+        cellMonth = month + 1; cellYear = year;
         if (cellMonth > 11) { cellMonth = 0; cellYear++; }
         isOther = true;
       } else {
         dayNum = i - startOffset + 1;
-        cellMonth = month;
-        cellYear = year;
+        cellMonth = month; cellYear = year;
       }
-
       const dateStr = `${cellYear}-${String(cellMonth+1).padStart(2,'0')}-${String(dayNum).padStart(2,'0')}`;
       const isToday = dateStr === todayStr;
       const dayEvents = events.filter(e => e.date === dateStr);
@@ -249,7 +287,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     calGrid.innerHTML = html;
-
     calGrid.querySelectorAll('.cal-event').forEach(ev => {
       ev.addEventListener('click', function(e) {
         e.stopPropagation();
@@ -263,7 +300,6 @@ document.addEventListener('DOMContentLoaded', function() {
   function animateTurn(direction, callback) {
     if (isAnimating) return;
     isAnimating = true;
-
     try {
       pageTurnSound.currentTime = 0;
       pageTurnSound.play().catch(() => {});
@@ -275,11 +311,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const outAnim = calWrap.animate([
       { transform: 'perspective(1800px) rotateX(0deg)', opacity: 1 },
       { transform: `perspective(1800px) rotateX(${outRotate}deg)`, opacity: 0 }
-    ], {
-      duration: 600,
-      easing: 'cubic-bezier(0.4, 0.0, 0.2, 1)',
-      fill: 'forwards'
-    });
+    ], { duration: 600, easing: 'cubic-bezier(0.4, 0.0, 0.2, 1)', fill: 'forwards' });
 
     outAnim.onfinish = () => {
       callback();
@@ -287,47 +319,29 @@ document.addEventListener('DOMContentLoaded', function() {
         const inAnim = calWrap.animate([
           { transform: `perspective(1800px) rotateX(${inRotate}deg)`, opacity: 0 },
           { transform: 'perspective(1800px) rotateX(0deg)', opacity: 1 }
-        ], {
-          duration: 600,
-          easing: 'cubic-bezier(0.4, 0.0, 0.2, 1)',
-          fill: 'forwards'
-        });
+        ], { duration: 600, easing: 'cubic-bezier(0.4, 0.0, 0.2, 1)', fill: 'forwards' });
         inAnim.onfinish = () => {
-          outAnim.cancel();
-          inAnim.cancel();
-          isAnimating = false;
+          outAnim.cancel(); inAnim.cancel(); isAnimating = false;
         };
       });
     };
   }
 
   document.getElementById('calPrev').addEventListener('click', function() {
-    animateTurn(-1, () => {
-      currentDate.setMonth(currentDate.getMonth() - 1);
-      renderCalendar();
-    });
+    animateTurn(-1, () => { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(); });
   });
-
   document.getElementById('calNext').addEventListener('click', function() {
-    animateTurn(1, () => {
-      currentDate.setMonth(currentDate.getMonth() + 1);
-      renderCalendar();
-    });
+    animateTurn(1, () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(); });
   });
-
   document.getElementById('calToday').addEventListener('click', function() {
-    animateTurn(1, () => {
-      currentDate = new Date();
-      currentDate.setDate(1);
-      renderCalendar();
-    });
+    animateTurn(1, () => { currentDate = new Date(); currentDate.setDate(1); renderCalendar(); });
   });
 
   renderCalendar();
 })();
 
 // ═══════════════════════════════════════════════════════════
-// LISTA MODÓW (278) — rozwijana, z wyszukiwarką
+// LISTA MODÓW (282) — rozwijana, z wyszukiwarką
 // ═══════════════════════════════════════════════════════════
 (function() {
   const MOD_LIST_RAW = `accessories-fabric-1.1.0-beta.54+1.21.1
@@ -379,6 +393,7 @@ casino-rocket-additions-1.0.2
 casinorocket-1.0.0
 catchindicator-fabric-3.1.1
 catchrate-display-fabric-2.12.11
+certain_questing_additions-fabric-1.2.1.1+mc1.21.1
 cheeseguard-1.0.0
 Chunky-Fabric-1.4.23
 chunky-offline-v1.1.0
@@ -395,6 +410,7 @@ cobblemon-battle-positions-1.1.3
 Cobblemon-fabric-1.8.4+1.21.1
 cobblemonraiddens-fabric-0.13.5+1.21.1
 CobblemonSizeVariationFabric-1.4.0+1.7.0
+cobblemon_quests-reloaded-[1.21.1]-fabric-2.0.2+1.8
 cobblenav-fabric-2.4.2
 CobbleverseBadges-1.3
 Cobbreeding-fabric-2.4.1
@@ -413,9 +429,11 @@ ctrlq-fabric-mc1.19.3+-1.9
 customsplashscreen-2.2.2
 cwb-5.0.0+1.21.0.fabric
 Debugify-1.21.1+1.1
+deck_the_fir-fabric-1.21.1-1.0.0
 deco_storage-2.0311-beta-1.21.1-fabric
 defaultoptions-fabric-1.21.1-21.1.8
 DetailArmorBar-2.6.3+1.21.1-fabric
+diegesis-fabric-1.21.1-1.0.0-beta.27
 DimensionAccess-1.0
 durabilitytooltip-1.2.0-fabric-mc1.21
 dynamic-fps-3.11.4+minecraft-1.21.0-fabric
@@ -444,8 +462,8 @@ flan-cobblemon-extension-1.2.0-1.21.1
 ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric
 forgivingvoid-fabric-1.21.1-21.1.7
 formidulus-0.1.2-beta
-ftb-library-fabric-2101.1.33
-ftb-quests-fabric-2101.1.27
+ftb-library-fabric-2101.1.41
+ftb-quests-fabric-2101.1.42
 ftb-teams-fabric-2101.1.10
 fusion-1.3.16-fabric-mc1.21
 fzzy_config-0.7.7+1.21
@@ -661,16 +679,27 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   document.body.appendChild(lightsContainer);
 
-  // 2. Globalny padający śnieg
+  // 2. Globalny padający śnieg (ulepszony)
   const globalSnow = document.createElement('div');
   globalSnow.className = 'global-snow';
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 100; i++) {
     const flake = document.createElement('span');
+    const depth = Math.random();
+    const size = 2 + depth * 6;
     flake.style.left = Math.random() * 100 + '%';
-    flake.style.animationDuration = (5 + Math.random() * 10) + 's';
-    flake.style.animationDelay = (Math.random() * 10) + 's';
-    flake.style.width = flake.style.height = (2 + Math.random() * 4) + 'px';
-    flake.style.opacity = Math.random() * 0.8 + 0.2;
+    flake.style.width = flake.style.height = size + 'px';
+    flake.style.animationDuration = (8 + (1 - depth) * 12) + 's';
+    flake.style.animationDelay = -(Math.random() * 20) + 's';
+    flake.style.setProperty('--sway', (Math.random() * 40 - 20).toFixed(1) + 'px');
+    if (depth > 0.75) {
+      flake.style.filter = 'blur(' + (1 + depth * 1.5) + 'px)';
+      flake.style.opacity = 0.9;
+    } else if (depth > 0.4) {
+      flake.style.filter = 'blur(0.5px)';
+      flake.style.opacity = 0.7;
+    } else {
+      flake.style.opacity = 0.4;
+    }
     globalSnow.appendChild(flake);
   }
   document.body.appendChild(globalSnow);
