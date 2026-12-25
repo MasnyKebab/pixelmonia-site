@@ -213,9 +213,16 @@ document.addEventListener('DOMContentLoaded', function() {
     'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
   ];
 
-  const events = [
+    const events = [
     { date: '2026-12-06', title: 'Ogłoszenie startu edycji', description: 'Oficjalne ogłoszenie daty startu nowej edycji Pixelmonii! Szczegóły na Discordzie.' },
     { date: '2026-12-28', title: '🎄 Start Sezonu 6', description: 'Oficjalny start nowej edycji Pixelmonii! Serwer rusza 28.12.2026 o godzinie 18:00. Szczegóły na Discordzie.' },
+    { date: '2027-01-01', title: '🔥 Nether odblokowany', description: 'Nether otwiera swoje wrota! Blaze rody, netherite, Nether Gauntlet czekają. Start o godz. 18:00.' },
+    { date: '2027-01-02', title: '🏆 Turniej Pokémon #1', description: 'Sobotni turniej PvP na arenie! Zapisy na Discordzie (kanał #turnieje). Start o godz. 18:00.' },
+    { date: '2027-01-08', title: '⬛ End odblokowany', description: 'End otwiera swoje wrota! Obsidilith, Ender Dragon (True Ending), elytra. Start o godz. 18:00.' },
+    { date: '2027-01-09', title: '🏆 Turniej Pokémon #2', description: 'Sobotni turniej PvP na arenie! Zapisy na Discordzie (kanał #turnieje). Start o godz. 18:00.' },
+    { date: '2027-01-15', title: '🎄 Wyniki konkursu na działkę', description: 'Ogłoszenie wyników konkursu na najlepszą świąteczną działkę! Nagrody dla top 3. Szczegóły na Discordzie.' },
+    { date: '2027-01-16', title: '🏆 Turniej Pokémon #3', description: 'Sobotni turniej PvP na arenie! Zapisy na Discordzie (kanał #turnieje). Start o godz. 18:00.' },
+    { date: '2027-01-23', title: '🏆 Turniej Pokémon #4', description: 'Sobotni turniej PvP na arenie! Zapisy na Discordzie (kanał #turnieje). Start o godz. 18:00.' },
   ];
 
   const calWrap = document.getElementById('calendar-wrap');
